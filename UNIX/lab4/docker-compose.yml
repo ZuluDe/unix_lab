@@ -1,0 +1,19 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-alpine
+
+  producer:
+    build: .
+    command: python producer.py
+    depends_on:
+      - rabbitmq
+
+  worker:
+    build: .
+    command: python worker.py
+    depends_on:
+      - rabbitmq
+    volumes:
+      - ./output:/app/output
+    deploy:
+      replicas: 3
